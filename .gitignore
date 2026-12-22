@@ -1,3 +1,9 @@
 *.o
 *.obj
 *.exe
+
+# The tests of ci/, built at the root (build.yml)
+/truetype_test
+/image_test
+/tests/test_c
+/tests/test_cpp

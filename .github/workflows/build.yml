@@ -1,0 +1,80 @@
+name: build
+
+# The headers that Boréale uses compile with GCC and Clang, in C99 and in C++23, without a
+# warning; what the fork changes in them (PATCHES.md) is tested under the address and
+# undefined behaviour sanitizers; and upstream's own tests still build with the other
+# libraries, so an update from upstream that went wrong is seen. No filter on paths: it all
+# takes a minute.
+on:
+  pull_request:
+  push:
+    branches: [ aurore ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  headers:
+    name: headers (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [ gcc, clang ]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile each header, alone and with its implementation (C99 and C++23)
+        run: ./ci/compile_headers.sh
+      - name: Fonts (kerning, damaged glyphs, streaming)
+        run: |
+          "$CC" -std=c99 -Wall -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all \
+            ci/truetype_test.c ci/truetype_stream.c -lm -o truetype_test
+          ./truetype_test ci/fonts/kern-gpos.ttf ci/fonts/kern-table.ttf
+      - name: Images (written then read back, cut short)
+        run: |
+          "$CC" -std=c99 -Wall -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all \
+            ci/image_test.c -lm -o image_test
+          ./image_test
+
+  upstream:
+    name: upstream's tests build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The first two commands of tests/Makefile: the others need a file that upstream
+      # does not have in its repository (stbi_read_fuzzer.c).
+      - name: Every library, in C and in C++
+        working-directory: tests
+        run: |
+          gcc -I.. -w -DSTB_DIVIDE_TEST ../stb_vorbis.c test_c_compilation.c test_c_lexer.c test_dxt.c \
+            test_easyfont.c test_image.c test_image_write.c test_perlin.c test_sprintf.c test_truetype.c \
+            test_voxel.c -lm -o test_c
+          g++ -I.. -w -DSTB_DIVIDE_TEST -DDEFINE_MAIN -std=c++11 test_cpp_compilation.cpp -lm -o test_cpp
+
+  # The one check to require on aurore: it fails unless every job above passed. A new job
+  # goes into its `needs`.
+  ci-ok:
+    if: always()
+    needs: [ headers, upstream ]
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<<"$NEEDS"

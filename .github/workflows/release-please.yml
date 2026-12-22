@@ -1,0 +1,36 @@
+name: release-please
+
+# On every push to aurore, release-please keeps a "chore(aurore): release X.Y.Z" pull
+# request up to date (CHANGELOG.md) from the conventional commits of the fork; upstream's
+# commits are not conventional, so they are left out. Merging it creates the vX.Y.Z tag and
+# the GitHub release. The version is the fork's own: each header keeps upstream's.
+#
+# By hand on another branch, or with "dry-run", it only writes in the run's summary what it
+# would do with that branch's configuration.
+on:
+  push:
+    branches: [ aurore ]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only say what it would do (always so on another branch than aurore)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read   # the dry run's; the rest is done with the release app's token
+
+jobs:
+  release-please:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      # Shared by the repositories of the organisation: the release app's token, a second
+      # try after a failure, an error when the app is missing.
+      - uses: boreale-labs/.github/.github/actions/release-please@4d54434b6147c3b9073f744654766576316976db
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          target-branch: ${{ github.ref_name }}
+          dry-run: ${{ inputs.dry-run || github.ref != 'refs/heads/aurore' }}

@@ -1,8 +1,16 @@
 # Local changes to stb
 
-What the `aurore` branch changes in [nothings/stb](https://github.com/nothings/stb). To
-update: merge upstream's `master`, then check each point below. Every other file is
-upstream's. No version is tagged: projects pin a commit.
+What the `aurore` branch changes in [nothings/stb](https://github.com/nothings/stb). Up to
+date with upstream's `2186693` (2026-12-11). To update: README, "Following upstream", then check
+each point below. Every other file is
+upstream's, but for the project files (README, `.github/`, `ci/`). Projects pin a commit of
+`aurore`. `ci/truetype_test.c` and `ci/image_test.c` test the changes below.
+
+Removed from upstream, to be removed again if an update brings them back: `.NO_AI/`,
+`SECURITY.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` and
+`.github/workflows/ci-fuzz.yml`, which speak for upstream's own repository. Upstream's
+`README.md` and `CONTRIBUTING.md` are `docs/upstream-readme.md` and
+`docs/upstream-contributing.md`.
 
 ## `stb_image.h`
 
