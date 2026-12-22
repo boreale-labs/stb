@@ -1,0 +1,26 @@
+name: release-gate
+
+# The commit status `release-ready`: pending on a release pull request (release-please's)
+# until it carries the `release-ready` label, green on any other. aurore's ruleset requires
+# it, so a release is never merged by mistake. A workflow of its own, so a label rebuilds
+# nothing.
+on:
+  pull_request:
+    types: [ opened, reopened, synchronize, labeled, unlabeled ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: boreale-labs/.github/.github/actions/release-gate@4d54434b6147c3b9073f744654766576316976db
