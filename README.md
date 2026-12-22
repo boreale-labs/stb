@@ -42,14 +42,17 @@ unchanged.
 
 ## 🔄 Following upstream
 
-`master` mirrors `nothings/stb` and takes no commit of ours. To bring its news in:
+`master` mirrors `nothings/stb` and takes no commit of ours; [`PATCHES.md`](PATCHES.md) says
+up to which of its commits `aurore` goes. To bring its news in:
 
 1. Update `master` (GitHub's "Sync fork"), and branch from `aurore`.
-2. `git merge origin/master`. `stb_truetype.h` conflicts whenever upstream touched it: keep
-   the fork's file and port upstream's change by hand.
-3. Go through [`PATCHES.md`](PATCHES.md), check each point and write down what was ported.
-4. Open a pull request to `aurore`, merged with a **merge commit** so that upstream's
-   history and authors stay.
+2. `git cherry-pick -x <last commit taken>..origin/master`: each commit keeps its author and
+   says where it comes from, and is signed on the way (`aurore` takes signed commits only,
+   upstream's are not, so a plain merge would be refused). `stb_truetype.h` conflicts whenever
+   upstream touched it: keep the fork's file and port the change by hand.
+3. Go through `PATCHES.md`, check each point, write down what was ported and the new last commit.
+4. Open a pull request to `aurore`, merged with a **merge commit** so that the authors stay
+   distinct.
 
 **Nothing goes the other way.** stb's authors
 [do not accept](docs/upstream-contributing.md) code, reports or reviews made with AI, and
@@ -74,8 +77,8 @@ fork as a whole; each header keeps upstream's version, written at its top.
 
 ## 🤝 Contributing
 
-Pull requests go to the `aurore` branch of this repository and are squashed, except merges
-of upstream. A change to a header comes with its line in `PATCHES.md` and its test in `ci/`.
+Pull requests go to the `aurore` branch of this repository and are squashed, except
+those that bring upstream's commits. A change to a header comes with its line in `PATCHES.md` and its test in `ci/`.
 Bugs of this fork go to [its issues](https://github.com/boreale-labs/stb/issues).
 
 ## 🧭 How it's made

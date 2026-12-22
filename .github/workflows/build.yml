@@ -3,7 +3,7 @@ name: build
 # The headers that Boréale uses compile with GCC and Clang, in C99 and in C++23, without a
 # warning; what the fork changes in them (PATCHES.md) is tested under the address and
 # undefined behaviour sanitizers; and upstream's own tests still build with the other
-# libraries, so a merge of upstream that went wrong is seen. No filter on paths: it all
+# libraries, so an update from upstream that went wrong is seen. No filter on paths: it all
 # takes a minute.
 on:
   pull_request:
