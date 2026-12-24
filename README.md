@@ -1,32 +1,28 @@
 <div align="center">
 
-<img src=".github/readme/banner.png" alt="stb" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/banner-light.webp">
+  <img src=".github/readme/banner-dark.webp" alt="stb: Boréale's fork of stb, C headers for images and fonts" width="760">
+</picture>
 
-### stb — Images and fonts for C, one file each
+</div>
 
-**images · fonts · single-file · C**
+# stb
+
+A fork of [stb](https://github.com/nothings/stb), Sean Barrett's single-file libraries for C and C++. The `aurore` branch is upstream's `master` plus a few fixes, mostly in the font library.
+
+It is the copy of stb shared by the projects of [Boréale](https://boreale.dev/?utm_source=github&utm_medium=readme): [nanovg](https://github.com/boreale-labs/nanovg) includes it as the submodule `extern/stb`, and [Aurore](https://github.com/boreale-labs/Aurore), [boreale-kit](https://github.com/boreale-labs/boreale-kit), [PlayGuard](https://github.com/boreale-labs/PlayGuard) and [Pulka](https://github.com/boreale-labs/Pulka) get it through nanovg.
 
 [![Build](https://github.com/boreale-labs/stb/actions/workflows/build.yml/badge.svg)](https://github.com/boreale-labs/stb/actions/workflows/build.yml)
 [![status: internal fork](https://img.shields.io/badge/status-internal%20fork-orange)](README.md)
 [![license: MIT or public domain](https://img.shields.io/badge/license-MIT%20or%20public%20domain-blue.svg)](LICENSE)
 
-</div>
-
----
-
-This is a **fork of [stb](https://github.com/nothings/stb)**, Sean Barrett's
-single-file libraries for C and C++. The `aurore` branch is upstream's `master` plus a few
-fixes, mostly in the font library, and it is the one copy of stb that
-[nanovg](https://github.com/boreale-labs/nanovg), then
-[Aurore](https://github.com/boreale-labs/Aurore) and the apps of
-[Boréale](https://boreale.dev/?utm_source=github&utm_medium=readme), are to share as a
-submodule.
+[Local changes](PATCHES.md) · [Upstream's README](docs/upstream-readme.md) · [Releases](https://github.com/boreale-labs/stb/releases)
 
 > [!NOTE]
-> Looking for stb itself? Take it from [nothings/stb](https://github.com/nothings/stb):
-> this fork exists for Boréale's needs, and only the headers below are tested here.
+> Looking for stb itself? Take it from [nothings/stb](https://github.com/nothings/stb). Only the headers below are tested here.
 
-## 🔧 What differs from upstream
+## What differs from upstream
 
 | File | What the fork changes | Why |
 |---|---|---|
@@ -40,7 +36,7 @@ all of it, so upstream's own fixes are ported by hand. [`PATCHES.md`](PATCHES.md
 change and every port. The other files, `stb_image_write.h` included, are upstream's,
 unchanged.
 
-## 🔄 Following upstream
+## Following upstream
 
 `master` mirrors `nothings/stb` and takes no commit of ours; [`PATCHES.md`](PATCHES.md) says
 up to which of its commits `aurore` goes. To bring its news in:
@@ -59,7 +55,7 @@ up to which of its commits `aurore` goes. To bring its news in:
 this fork is maintained with AI assistants (see below). Please do not send its changes, or
 problems found with it, to `nothings/stb`.
 
-## 📖 Documentation
+## Documentation
 
 Each library is documented at the top of its own file. Upstream's README, with the list of
 libraries and the questions people ask, is kept in
@@ -75,13 +71,13 @@ of the repository).
 Releases (`vX.Y.Z`, [changelog](https://github.com/boreale-labs/stb/releases)) number the
 fork as a whole; each header keeps upstream's version, written at its top.
 
-## 🤝 Contributing
+## Contributing
 
 Pull requests go to the `aurore` branch of this repository and are squashed, except
 those that bring upstream's commits. A change to a header comes with its line in `PATCHES.md` and its test in `ci/`.
 Bugs of this fork go to [its issues](https://github.com/boreale-labs/stb/issues).
 
-## 🧭 How it's made
+## How it's made
 
 [![Human-led, AI-assisted](https://raw.githubusercontent.com/boreale-labs/boreale/main/branding/badge-ai.svg)](https://boreale.dev/how/?utm_source=github&utm_medium=readme)
 
@@ -97,15 +93,11 @@ assistants as part of the toolbox.
 The original stb code is the work of its authors, who take no part in this fork; nothing
 here calls an AI service.
 
-## 📜 License and credits
+## License and credits
 
 **MIT or public domain**, at your choice, unchanged from stb: see [`LICENSE`](LICENSE). stb is
 the work of Sean Barrett and its contributors, named in each file; `stb_dxt.h` is by Fabian
 "ryg" Giesen; the streaming option of `stb_truetype.h` comes from htcw. This fork keeps their
-copyright and credits. Part of
-[Boréale](https://boreale.dev/?utm_source=github&utm_medium=readme) with
-[PlayGuard](https://github.com/boreale-labs/PlayGuard),
-[Pulka](https://github.com/boreale-labs/Pulka) and
-[Aurore](https://github.com/boreale-labs/Aurore).
+copyright and credits.
 
-<sub>This fork is not affiliated with or endorsed by the stb project.</sub>
+This fork is not affiliated with or endorsed by the stb project.
